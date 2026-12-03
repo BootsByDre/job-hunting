@@ -20,10 +20,13 @@ that doesn't exist yet, say so and offer to do it ad hoc.
 
 - `templates/meta.md` defines the Meta doc's sections and the prompt under each heading. It is the single source of truth for what goes in the doc.
 - `references/research-agents.md` has the briefs for the parallel research agents.
-- `references/drive.md` covers finding the Drive folder, creating folders and docs, and the connector's permission quirks.
+- `templates/audit.md` defines the Audit tab: the record of every search, source and claim behind the Meta doc, and what was cut and why.
+- `references/drive.md` covers finding the Drive folder, creating folders and docs, and adding the Audit tab.
+- `scripts/md_to_docs.py` converts restricted Markdown into Google Docs API requests, so the Audit tab's formatting doesn't need hand-computed character positions.
 - `config.json` (optional, gitignored) holds the user's Drive folder ID. Copy `config.example.json` to create it.
 
-Read `templates/meta.md` and `references/research-agents.md` before you start.
+Read `templates/meta.md`, `templates/audit.md` and
+`references/research-agents.md` before you start.
 Read `references/drive.md` before your first Drive call.
 
 ## Workflow
@@ -66,19 +69,31 @@ While the agents run, finish step 2.
 
 ### 4. Assemble and review
 
-Collect each agent's section and assemble them into the template's section
-order. Before you write anything to Drive:
+Each agent returns its doc section(s) followed by a `### Audit` block. Split
+them: the sections go to the Meta tab, the audit blocks go to the Audit tab.
+
+Assemble the sections in the template's section order. Before you write
+anything to Drive:
 
 - **Cross-check facts between sections.** If two agents disagree (founding year, headcount, latest round), prefer the primary source (company site, press release, SEC filing), or show both with their sources.
 - **Keep facts sourced.** Every concrete claim (a number, date, funding amount, or named competitor) needs an inline link to where it came from. Cut any claim you can't source.
 - **Flag gaps.** If something couldn't be found (private headcount, undisclosed funding), say so in one line, e.g. "Headcount not public; LinkedIn shows ~250 employees." A gap the user can see is better than a guess.
 - **Keep it short.** This is a brief the user reads ten minutes before a call: tight paragraphs and bullets, no marketing copy.
 
+Then assemble the Audit tab from `templates/audit.md`:
+
+- **Run**: fill it in. For the skill version, run `git -C <this skill's directory> rev-parse --short HEAD` and `git -C <this skill's directory> status --porcelain`; if the second prints anything, append "+ uncommitted changes".
+- **Assembly decisions**: record every conflict you resolved, every claim you cut while assembling, and every gap, each with a reason. Write these as you make the decisions above, not from memory afterwards.
+- **One section per agent**: paste each agent's audit block under `## <Agent name>`. Drop the `### Audit` line and turn its `####` subsections into `###`.
+
+Don't edit the agents' audit entries beyond that re-levelling. The audit is
+only useful if it shows what the agents actually returned.
+
 ### 5. Write the Meta doc
 
 Following `references/drive.md`, create a new Meta doc in the employer
-folder. Keep the template's headings exactly as written so every employer's
-doc has the same structure.
+folder, then add the Audit tab. Keep the template's headings exactly as
+written so every employer's doc has the same structure.
 
 ### 6. Report back
 
@@ -87,3 +102,4 @@ Tell the user:
 - the link to the employer folder and to the Meta doc
 - three to five things from the research worth knowing before a screen (anything surprising, a recent layoff or raise, how the company positions itself against competitors)
 - gaps you couldn't fill
+- if adding the Audit tab failed, say so and give the error. Don't retry by putting the audit into the Meta tab.

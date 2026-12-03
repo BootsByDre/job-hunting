@@ -5,7 +5,7 @@
 ```
 Job Applications/                 <- root (ID in config.json)
 └── <Employer>/                   <- one folder per employer, common name only
-    ├── Meta                      <- this skill writes it
+    ├── Meta                      <- this skill writes it (tabs: Meta, Audit)
     └── Recruiter Questions       <- user-maintained; don't touch
 ```
 
@@ -46,7 +46,35 @@ cleanly: `<h2>`, `<h3>`, `<p>`, `<ul>`/`<li>`, `<a href>`, `<strong>`,
 `<em>`. Section headings must be `<h2>` with the template's text exactly.
 Don't add an `<h1>` title, because the doc title already names it.
 
+## Adding the Audit tab
+
+HTML upload makes a one-tab doc. Add the Audit tab with the **Google Docs**
+connector (`update_doc`), using the doc ID that `create_file` returned:
+
+1. **Name the first tab and add the Audit tab** in one `update_doc` call:
+   ```json
+   [
+     {"updateDocumentTabProperties": {"tabProperties": {"tabId": "t.0", "title": "Meta"}, "fields": "title"}},
+     {"addDocumentTab": {"tabProperties": {"title": "Audit"}}}
+   ]
+   ```
+   The reply's `addDocumentTab.tabProperties.tabId` is the new tab's ID. If
+   the first tab's ID isn't `t.0`, call `read_doc` to find it.
+2. **Convert the audit Markdown to requests.** Write the assembled audit to a
+   file in your scratchpad directory, then run:
+   ```bash
+   python3 <skill dir>/scripts/md_to_docs.py --tab-id <audit tab id> < audit.md > audit-requests.json
+   ```
+3. **Apply them** with one `update_doc` call whose `requests` is the contents
+   of `audit-requests.json`. Pass the JSON as it is; don't edit the positions.
+4. **Spot-check** with `read_doc`: the Audit tab's first heading is `Run`, and
+   the Meta tab is unchanged.
+
+If any step fails, leave the Meta doc as it is and report the error. Don't
+delete the doc and start again.
+
 ## Never
 
-- Never trash, move, rename, or edit existing files.
+- Never trash, move, rename, or edit existing files. The only exception is the
+  Meta doc you created in this run, which you may edit to add the Audit tab.
 - Never share a file or change its permissions.

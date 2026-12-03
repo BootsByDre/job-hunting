@@ -72,10 +72,11 @@ competitors) be written by the same agent, so they stay consistent.
 > on fit`. List the named role first (if one was given), then up to 4 other
 > roles that fit the candidate. Leave out roles that clearly don't fit.
 >
-> After the section, under a separate `### Role notes (not for the doc)`
-> heading, give the orchestrator: the salary range if posted, the required
-> versus nice-to-have skills for the named role, and the hiring team or manager
-> name if visible. These notes will feed later interview prep.
+> In your `### Audit` block, add a fifth subsection, `#### Role notes`:
+> the salary range if posted, the required versus nice-to-have skills for the
+> named role, the hiring team or manager name if visible, and the other roles
+> you considered and why you left them out. These notes will feed later
+> interview prep.
 
 `{role_clause}`: if the user named a role or posting, use "The candidate is
 specifically interested in: {role} ({url if known}). Confirm the posting is
@@ -95,5 +96,16 @@ still open." Otherwise use "No specific role was named."
 >   {employer} at {website}.
 > - Be concise. This is a pre-interview brief, not a report. Skip marketing
 >   language.
-> - Return only the requested Markdown sections. Don't write to any files
->   or Drive.
+> - Don't write to any files or Drive.
+>
+> **Return format.** First your requested `##` section(s), exactly as they
+> should appear in the doc. Then a `### Audit` block recording your work, with
+> these subsections:
+>
+> - `#### Searches`: every search query you ran, one bullet each.
+> - `#### Sources`: every page you read, as `[title](url) — used / not used — one-line reason`.
+> - `#### Claims kept`: every fact in your section, as `claim — [source](url) — source date`.
+> - `#### Claims dropped`: facts you found but left out, as `claim — reason` (no source, stale, wrong company, marketing language, not relevant).
+>
+> Write the audit in plain bullets with inline links: no tables, no nested
+> lists. Record what you actually did, including dead ends.

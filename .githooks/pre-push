@@ -1,0 +1,9 @@
+#!/bin/sh
+# Block the push if the test suite fails. Enable once per clone with:
+#   git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "pre-push: running tests..."
+if ! python3 -m unittest discover -s tests; then
+    echo "pre-push: tests failed, push blocked." >&2
+    exit 1
+fi
