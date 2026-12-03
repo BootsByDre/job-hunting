@@ -72,6 +72,16 @@ class TestParseInline(unittest.TestCase):
         _, spans = md.parse_inline("🚀 [x](https://x.com)")
         self.assertEqual(spans[0][:2], (3, 4))
 
+    def test_link_inside_bold(self):
+        # Found in a real run: "**Required skills ([Senior SDE](url)):** ..."
+        plain, spans = md.parse_inline("**a ([b](http://b)):** c")
+        self.assertEqual(plain, "a (b): c")
+        self.assertEqual(spans, [(0, 6, "bold", None), (3, 4, "link", "http://b")])
+
+    def test_link_inside_bold_after_astral_char(self):
+        _, spans = md.parse_inline("🚀 **x [y](http://y)**")
+        self.assertEqual(spans, [(3, 6, "bold", None), (5, 6, "link", "http://y")])
+
     def test_non_http_link_left_literal(self):
         self.assertEqual(md.parse_inline("[a](mailto:x@y.z)"), ("[a](mailto:x@y.z)", []))
 
@@ -138,6 +148,12 @@ class TestBuild(unittest.TestCase):
             ("Conflicts:", None, True),
             ("About page", "https://x.com/about", None),
         ])
+
+    def test_link_inside_bold_covers_right_text(self):
+        reqs = md.build("- **Skills ([Senior SDE](https://x.com/j)):** C#", TAB)
+        self.assertEqual(inserted(reqs), "Skills (Senior SDE): C#\n")
+        got = [(text_at(reqs, s["range"]), s["fields"]) for s in of_type(reqs, "updateTextStyle")]
+        self.assertEqual(got, [("Skills (Senior SDE):", "bold"), ("Senior SDE", "link")])
 
     def test_custom_start_index(self):
         reqs = md.build("## A\n[l](http://l)", TAB, index=40)

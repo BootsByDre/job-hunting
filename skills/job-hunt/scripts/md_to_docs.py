@@ -45,11 +45,14 @@ def parse_inline(line: str):
         out.append(before)
         pos += u16len(before)
         if m.group(1) is not None:
-            text, kind, value = m.group(1), "link", m.group(2)
+            text, inner = m.group(1), []
+            spans.append((pos, pos + u16len(text), "link", m.group(2)))
         else:
-            text, kind, value = m.group(3), "bold", None
+            # Bold text may contain links, so parse its contents too.
+            text, inner = parse_inline(m.group(3))
+            spans.append((pos, pos + u16len(text), "bold", None))
+        spans.extend((pos + s, pos + e, k, v) for s, e, k, v in inner)
         out.append(text)
-        spans.append((pos, pos + u16len(text), kind, value))
         pos += u16len(text)
         cursor = m.end()
     out.append(line[cursor:])
