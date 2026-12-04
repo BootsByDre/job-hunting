@@ -1,4 +1,4 @@
-"""Tests for skills/job-hunt/scripts/md_to_docs.py.
+"""Tests for shared/scripts/md_to_docs.py.
 
 Run from the repo root:
     python3 -m unittest discover -s tests -v
@@ -11,7 +11,7 @@ import sys
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / "skills" / "job-hunt" / "scripts" / "md_to_docs.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "shared" / "scripts" / "md_to_docs.py"
 
 _spec = importlib.util.spec_from_file_location("md_to_docs", SCRIPT)
 md = importlib.util.module_from_spec(_spec)

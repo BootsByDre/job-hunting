@@ -13,7 +13,7 @@ The "why" entries are the agents' own explanations, written after the fact.
 They're useful for spotting bad sources or rules applied wrongly, but they
 aren't a record of the model's internal reasoning.
 
-Write the tab in the restricted Markdown that `../scripts/md_to_docs.py`
+Write the tab in the restricted Markdown that `${CLAUDE_PLUGIN_ROOT}/shared/scripts/md_to_docs.py`
 accepts (see that script's docstring). Structure:
 
 ---

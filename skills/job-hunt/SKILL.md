@@ -11,23 +11,22 @@ are interested in gets a folder in their Google Drive **Job Applications**
 folder. Inside it is a **Meta** doc: a short research brief they read before
 recruiter screens and interviews.
 
-This skill currently covers one workflow: **new employer, then a researched
-Meta doc**. Later workflows (recruiter questions, interview prep, tailored
-resumes, cover letters) will be added under `workflows/`. If asked for one
-that doesn't exist yet, say so and offer to do it ad hoc.
+This skill covers one workflow: **new employer, then a researched Meta doc**.
+Other workflows (recruiter questions, interview prep, resumes, cover letters)
+don't exist yet. If asked
+for one, say so and offer to do it ad hoc.
 
 ## Files in this skill
 
 - `templates/meta.md` defines the Meta doc's sections and the prompt under each heading. It is the single source of truth for what goes in the doc.
 - `references/research-agents.md` has the briefs for the parallel research agents.
 - `templates/audit.md` defines the Audit tab: the record of every search, source and claim behind the Meta doc, and what was cut and why.
-- `references/drive.md` covers finding the Drive folder, creating folders and docs, and adding the Audit tab.
-- `scripts/md_to_docs.py` converts restricted Markdown into Google Docs API requests, so the Audit tab's formatting doesn't need hand-computed character positions.
-- `config.json` (optional, gitignored) holds the user's Drive folder ID. Copy `config.example.json` to create it.
+- `references/drive.md` covers this skill's Drive layout, the Meta doc, and adding the Audit tab. It builds on the plugin's shared Drive rules in `${CLAUDE_PLUGIN_ROOT}/shared/drive.md` (finding the root folder, employer folders, writing docs).
+- `${CLAUDE_PLUGIN_ROOT}/shared/scripts/md_to_docs.py` converts restricted Markdown into Google Docs API requests, so the Audit tab's formatting doesn't need hand-computed character positions.
 
 Read `templates/meta.md`, `templates/audit.md` and
 `references/research-agents.md` before you start.
-Read `references/drive.md` before your first Drive call.
+Read `${CLAUDE_PLUGIN_ROOT}/shared/drive.md` and `references/drive.md` before your first Drive call.
 
 ## Workflow
 
@@ -46,7 +45,7 @@ role, you do the rest."
 
 ### 2. Set up the Drive folder (do this alongside step 3)
 
-Following `references/drive.md`:
+Following the shared Drive rules and `references/drive.md`:
 
 1. Find the Job Applications folder.
 2. Find or create a subfolder named after the employer, using the company's common name ("Acme Robotics", not "Acme Robotics, Inc."). If the folder already exists, reuse it.
@@ -82,7 +81,7 @@ anything to Drive:
 
 Then assemble the Audit tab from `templates/audit.md`:
 
-- **Run**: fill it in. For the skill version, run `git -C <this skill's directory> rev-parse --short HEAD` and `git -C <this skill's directory> status --porcelain`; if the second prints anything, append "+ uncommitted changes".
+- **Run**: fill it in. For the skill version, run `git -C <this skill's directory> rev-parse --short HEAD` and `git -C <this skill's directory> status --porcelain`; if the second prints anything, append "+ uncommitted changes". If the directory isn't a git checkout (the plugin was installed from a marketplace), use the `version` from `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` instead.
 - **Assembly decisions**: record every conflict you resolved, every claim you cut while assembling, and every gap, each with a reason. Write these as you make the decisions above, not from memory afterwards.
 - **One section per agent**: paste each agent's audit block under `## <Agent name>`. Drop the `### Audit` line and turn its `####` subsections into `###`.
 

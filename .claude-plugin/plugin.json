@@ -1,0 +1,17 @@
+{
+  "name": "job-hunting",
+  "version": "0.2.0",
+  "description": "Job-search skills that work in your Google Drive \"Job Applications\" folder, starting with employer research (job-hunt).",
+  "author": {
+    "name": "BootsByDre"
+  },
+  "repository": "https://github.com/BootsByDre/job-hunting",
+  "userConfig": {
+    "job_applications_folder_id": {
+      "type": "string",
+      "title": "Job Applications folder ID",
+      "description": "Google Drive ID of your \"Job Applications\" folder (the part after /folders/ in its URL). Leave empty to have the skills search for it by name.",
+      "default": ""
+    }
+  }
+}
