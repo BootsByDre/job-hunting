@@ -1,6 +1,6 @@
 {
   "name": "job-hunting",
-  "description": "Job-search plugin for Claude Code, starting with employer research.",
+  "description": "Job-search plugin for Claude Code: employer research and resume building.",
   "owner": {
     "name": "BootsByDre"
   },
@@ -8,7 +8,7 @@
     {
       "name": "job-hunting",
       "source": "./",
-      "description": "Employer research in your Google Drive \"Job Applications\" folder."
+      "description": "Employer research and resume building in your Google Drive \"Job Applications\" folder."
     }
   ]
 }

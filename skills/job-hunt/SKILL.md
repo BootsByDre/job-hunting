@@ -12,8 +12,8 @@ folder. Inside it is a **Meta** doc: a short research brief they read before
 recruiter screens and interviews.
 
 This skill covers one workflow: **new employer, then a researched Meta doc**.
-Other workflows (recruiter questions, interview prep, resumes, cover letters)
-don't exist yet. If asked
+Resumes belong to the `resume-builder` skill in this plugin. Other workflows
+(recruiter questions, interview prep, cover letters) don't exist yet. If asked
 for one, say so and offer to do it ad hoc.
 
 ## Files in this skill

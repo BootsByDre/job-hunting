@@ -74,9 +74,12 @@ The script's docstring lists the Markdown it accepts.
 
 ## Never
 
-- Never trash, move, rename, or edit existing files. The only exceptions are
-  docs you created in the current run, and any exception a skill's own
-  reference names explicitly.
+- Never move, rename, or edit a file the user made. The one exception is a
+  change a skill's own reference names explicitly, made only after the user
+  approves the exact change.
+- A doc this plugin made may be edited during the run that created it. After
+  that, rename or edit it only where a skill's own reference says so.
+- Never trash anything. The user does that.
 - Never share a file or change its permissions.
 - If a write fails, leave what's there and report the error. Don't delete a
   doc and start again.

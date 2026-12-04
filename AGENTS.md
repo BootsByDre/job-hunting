@@ -33,7 +33,7 @@ python3 -m unittest discover -s tests
 The repo root is a Claude Code plugin (`.claude-plugin/plugin.json`) and its
 own single-plugin marketplace (`.claude-plugin/marketplace.json`).
 
-- `skills/<name>/` holds one skill each. Today there is one: `job-hunt`.
+- `skills/<name>/` holds one skill each: `job-hunt` and `resume-builder`.
 - `shared/` holds files several skills use: `drive.md` (Drive rules) and
   `scripts/md_to_docs.py`. Skills refer to them as
   `${CLAUDE_PLUGIN_ROOT}/shared/...`, which Claude Code substitutes when it

@@ -1,7 +1,7 @@
 {
   "name": "job-hunting",
-  "version": "0.2.0",
-  "description": "Job-search skills that work in your Google Drive \"Job Applications\" folder, starting with employer research (job-hunt).",
+  "version": "0.3.0",
+  "description": "Job-search skills that work in your Google Drive \"Job Applications\" folder: employer research (job-hunt) and resume building (resume-builder).",
   "author": {
     "name": "BootsByDre"
   },
@@ -11,6 +11,12 @@
       "type": "string",
       "title": "Job Applications folder ID",
       "description": "Google Drive ID of your \"Job Applications\" folder (the part after /folders/ in its URL). Leave empty to have the skills search for it by name.",
+      "default": ""
+    },
+    "work_history_doc": {
+      "type": "string",
+      "title": "Work-history doc",
+      "description": "Link to your work-history Google Doc: your own notes on each role, results and numbers. resume-builder reads it as a source and never edits it. Leave empty if you don't have one.",
       "default": ""
     }
   }
