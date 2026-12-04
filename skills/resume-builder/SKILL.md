@@ -34,7 +34,7 @@ Tailoring a resume to one posting isn't a workflow yet. If asked, say so.
 ## Rules for every workflow
 
 1. Facts come only from the sources. The latest main resume's edits carry over; a fact found only there is checked with the user first.
-2. Parse-safe: one column, standard headings, plain text.
+2. Parse-safe: one column, standard headings, plain text. Styling is formatting only (`scripts/style_resume.py`), never italics.
 3. Every claim traces back to a source.
 4. No invented numbers, tools, titles or keywords. Ask instead.
 5. The user's voice: no em dashes, no bold inside bullets, no buzzwords.

@@ -3,9 +3,9 @@
   "version": "0.3.0",
   "description": "Job-search skills that work in your Google Drive \"Job Applications\" folder: employer research (job-hunt) and resume building (resume-builder).",
   "author": {
-    "name": "BootsByDre"
+    "name": "NigelDevberry"
   },
-  "repository": "https://github.com/BootsByDre/job-hunting",
+  "repository": "https://github.com/NigelDevberry/job-hunting",
   "userConfig": {
     "job_applications_folder_id": {
       "type": "string",
@@ -16,7 +16,7 @@
     "work_history_doc": {
       "type": "string",
       "title": "Work-history doc",
-      "description": "Link to your work-history Google Doc: your own notes on each role, results and numbers. resume-builder reads it as a source and never edits it. Leave empty if you don't have one.",
+      "description": "Link to your work-history Google Doc: your own notes on each role, results and numbers. resume-builder reads it as a source, and appends new facts to its end only when you approve them word for word. Leave empty if you don't have one.",
       "default": ""
     }
   }

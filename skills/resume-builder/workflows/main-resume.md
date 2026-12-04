@@ -30,7 +30,7 @@ with `/plugin configure job-hunting`.
 
 From the sources, pull out:
 
-- **Contact**: name, city and state, location preference (such as "Open to remote"), email, phone, LinkedIn URL, and a GitHub or portfolio link if there is one. Ask for whatever's missing. A LinkedIn export usually has no phone number.
+- **Contact**: name, city and state, location preference (such as "Open to remote"), email, phone, LinkedIn URL, and a GitHub or portfolio link if there is one. Take them from the latest 's header when one exists, so the user is asked only once; it holds any change they made since. Ask only for what's missing. A LinkedIn export usually has no phone number. Don't store contact details anywhere else.
 - **Target roles**: from the LinkedIn headline and About section, or the work-history doc. Confirm them with the user. Then pick the field file that fits them (guidelines, section 3) and read it.
 - **Country**: where the jobs are, which picks the locale file. Assume the US unless the sources say otherwise.
 - **Each role**: title, company, location, dates, and what the user did.
@@ -81,8 +81,9 @@ approves.
 ## 5. Write
 
 1. Create `Current - Main Resume YYYY-MM-DD` in `Resume/`, per `../references/drive.md`.
-2. Drop the `Current - ` prefix from the previous main resume.
-3. Spot-check the new doc with `read_doc`.
+2. Style it, per "Styling" in `../templates/resume.md`.
+3. Drop the `Current - ` prefix from the previous main resume.
+4. Spot-check the new doc with `read_doc`.
 
 ## 6. Hand back
 

@@ -2,7 +2,7 @@
   "name": "job-hunting",
   "description": "Job-search plugin for Claude Code: employer research and resume building.",
   "owner": {
-    "name": "BootsByDre"
+    "name": "NigelDevberry"
   },
   "plugins": [
     {

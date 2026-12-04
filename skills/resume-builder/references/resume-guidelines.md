@@ -91,7 +91,7 @@ What each section holds, and how it changes when a resume is tailored:
 | **Contact header** | Fixed | Name, city/state, email, phone, LinkedIn URL. Add the user's location preference (for example "Open to remote"), because location is a knockout filter. LinkedIn near the top helps the knockout stage. Add a GitHub or portfolio link only if it shows real, current work. |
 | **Headline + summary** | Rewritten | 2-3 lines. On the main resume, they cover the user's target roles. On a tailored copy, they're written for the posting. |
 | **Experience** | Selected | Choose and order the bullets that match the posting. Goes **above education** unless the user is a recent graduate; hiring managers value relevant experience over formal education. |
-| **Skills** | Selected | Choose the skills the target roles or posting care about. Group them; the field file names the groups. Write out each acronym once, as in "Amazon Web Services (AWS)". List only what the user would be happy to be quizzed on. Drop dated or basic skills (office software, long-retired frameworks) unless a posting asks for them. |
+| **Skills** | Selected | Choose the skills the target roles or posting care about. Group them; the field file names the groups. Write out each acronym once, as in "Amazon Web Services (AWS)". List only what the user used hands-on and would be happy to be quizzed on. A tool their team used while they managed it belongs in a bullet, where they can speak to it, not in Skills. Drop dated or basic skills (office software, long-retired frameworks) unless a posting asks for them. |
 | **Education / certs** | Light edit | Leave GPA off unless the user graduated in the last 3 years or the posting asks for it. |
 | **Projects** | Selected | Use it to show skills the work history doesn't yet prove, especially AI (section 8). Link to inspectable proof such as GitHub. |
 | **Optional** (awards, publications, volunteering) | Selected | Include one only if it shows something the target roles need, or the posting asks for it. |
@@ -101,7 +101,9 @@ What each section holds, and how it changes when a resume is tailored:
 - **One column, conventional headings**: Summary, Experience, Skills, Education (plus Projects when used). The exact layout is in `../templates/resume.md`.
 - **No skill bars, graphics, or multi-column templates.** Software reads simple text resumes more accurately than visual ones. AI resume tools have also made fancy visual resumes common, so they read as noise, and readers see the same templates over and over.
 - **Length**: 1 page for under 5 years of experience. Otherwise 2 pages, and never more than 2.5.
-- **Bold only three things**: the name, the section headings, and each role's title line. Never inside the summary or a bullet.
+- **Bold only for structure**: the name, the section headings, each company and title line (up to the ` | `), the summary's headline, and each skill group's label. Never a word or phrase inside a sentence or bullet.
+- **No italics.** Google Docs' PDF export drops the spaces from italic text, so a parser reads it as run-together words.
+- **Color and rules are fine** when they only mark structure: one accent color for the name and headings, a thin rule under each heading, muted gray for dates. One font throughout. `../templates/resume.md` applies all of this.
 - **No dense paragraphs.** Bullets, with white space between them.
 - **Follow the norms of the country the job is in.** The US norms are in `locales/us.md`, and they're the default. For another country, use `locales/<country>.md` if it exists. If it doesn't, ask the user for that country's norms, and follow them wherever they differ from the US.
 

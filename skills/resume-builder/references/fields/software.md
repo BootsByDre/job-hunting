@@ -29,8 +29,8 @@ worked at.
 Use these groups, in this order, and leave out any that would be empty:
 
 - Languages
-- Frameworks
-- Cloud and infrastructure
+- Frameworks (application frameworks, such as Django or React)
+- Cloud and infrastructure (hosting, queues and task runners such as Kafka or Celery, monitoring)
 - Data
 - Practices (for example code review, CI/CD, agentic development)
 

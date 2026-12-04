@@ -1,6 +1,6 @@
 # job-hunting
 
-[![tests](https://github.com/BootsByDre/job-hunting/actions/workflows/test.yml/badge.svg)](https://github.com/BootsByDre/job-hunting/actions/workflows/test.yml)
+[![tests](https://github.com/NigelDevberry/job-hunting/actions/workflows/test.yml/badge.svg)](https://github.com/NigelDevberry/job-hunting/actions/workflows/test.yml)
 
 A [Claude Code plugin](https://code.claude.com/docs/en/plugins) for job
 searching. Its skills work in your Google Drive "Job Applications" folder.
@@ -36,7 +36,12 @@ searching. Its skills work in your Google Drive "Job Applications" folder.
 ```
 
 1. **main-resume** reads your sources, any of: a work-history Google Doc of your own notes (save its link in the plugin settings so it's found every time), your LinkedIn profile exported as a PDF (**Resources > Save to PDF** on your profile), and, on your first run, the resume you already have. It asks only what they don't answer, such as the numbers behind your results, and drafts a role-agnostic resume that shows where every bullet came from. Once you approve it, it writes `Current - Main Resume YYYY-MM-DD` to `Job Applications/Resume/` and drops the `Current - ` prefix from the previous version.
-2. **review** checks a resume against the template, the length and bold rules, the voice pass, and your sources.
+2. **review** checks a resume against the template, the length and formatting rules, the voice pass, and your sources.
+
+Resumes are styled after they're written (one font, navy headings with thin
+rules, muted dates) by a script that changes only formatting, so they read
+well for people and still parse cleanly. It can restyle an existing resume in
+place too.
 
 Every fact comes from your sources. Edits you make to the latest resume carry
 over to the next one, and a fact found only there is checked with you first,
@@ -74,6 +79,8 @@ skills/
     │   └── review.md           # checks and report
     ├── templates/
     │   └── resume.md           # layout of every resume (single source of truth)
+    ├── scripts/
+    │   └── style_resume.py     # read_doc JSON -> formatting-only Docs requests (fonts, rules, colors)
     └── references/
         ├── resume-guidelines.md  # the rules
         ├── locales/
@@ -82,7 +89,8 @@ skills/
         │   └── software.md     # software norms and per-role questions; add a file per profession
         └── drive.md            # Resume/ folder, dated versions, scope
 tests/
-└── test_md_to_docs.py          # unit, golden and CLI tests for the script (stdlib unittest)
+├── test_md_to_docs.py          # unit, golden and CLI tests for the script (stdlib unittest)
+└── test_style_resume.py        # classification and request tests for the resume styler
 ```
 
 ### Design notes
@@ -101,7 +109,7 @@ tests/
 From GitHub, inside a Claude Code session:
 
 ```
-/plugin marketplace add BootsByDre/job-hunting
+/plugin marketplace add NigelDevberry/job-hunting
 /plugin install job-hunting@job-hunting
 ```
 
@@ -109,7 +117,7 @@ For development, add your clone as a local marketplace. The plugin then loads
 in place, so edits apply on `/reload-plugins` or in the next session:
 
 ```bash
-git clone https://github.com/BootsByDre/job-hunting.git
+git clone https://github.com/NigelDevberry/job-hunting.git
 ```
 
 ```bash
